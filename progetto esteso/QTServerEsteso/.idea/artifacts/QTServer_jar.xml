@@ -1,0 +1,9 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="QTServer:jar">
+    <output-path>$PROJECT_DIR$/../run</output-path>
+    <root id="archive" name="QTServer.jar">
+      <element id="module-output" name="QTServer" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/mysql-connector-java-8.0.17.jar" path-in-jar="/" />
+    </root>
+  </artifact>
+</component>

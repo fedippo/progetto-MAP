@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="500.0" prefWidth="700.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ClusterController">
+    <top>
+        <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #ddd; -fx-border-radius: 5;" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <children>
+                        <Label text="Raggio (radius):">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="radiusField" promptText="Es. 2.5" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="ButtonEsegui" minHeight="30.0" minWidth="120.0" mnemonicParsing="false" onAction="#clustering" style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-background-radius: 3; -fx-cursor: hand;" text="Esegui Clustering" />
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </BorderPane.margin>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="5.0" BorderPane.alignment="CENTER">
+            <children>
+                <Label text="Risultati Clustering:">
+                    <font>
+                        <Font name="System Italic" size="14.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets left="5.0" />
+                    </VBox.margin>
+                </Label>
+                <ScrollPane fx:id="clusterScrollPane" fitToWidth="true" style="-fx-background-color: transparent; -fx-background: white; -fx-border-color: #ddd;" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="clusterContainer" spacing="10.0">
+                            <padding>
+                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                            </padding></VBox>
+                    </content>
+                </ScrollPane>
+            </children>
+            <BorderPane.margin>
+                <Insets left="10.0" right="10.0" />
+            </BorderPane.margin>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" spacing="10.0" BorderPane.alignment="CENTER">
+            <children>
+                <Button fx:id="ButtonSalva" minHeight="35.0" minWidth="120.0" mnemonicParsing="false" onAction="#handleSalvaSuFile" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;" text="Salva su file" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="ButtonTorna" minHeight="35.0" minWidth="150.0" mnemonicParsing="false" onAction="#handleTornaMenu" prefHeight="35.0" prefWidth="150.0" style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;" text="Torna al menu" />
+            </children>
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+        </HBox>
+    </bottom>
+</BorderPane>

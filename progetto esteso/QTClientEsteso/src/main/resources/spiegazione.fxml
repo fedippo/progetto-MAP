@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox fx:controller="controllers.SpiegazioneController"
+      alignment="CENTER" spacing="20.0"
+      style="-fx-background-color: #FFFFFF; -fx-border-color: #E0E0E0; -fx-border-width: 0 1 1 1;"
+      xmlns:fx="http://javafx.com/fxml/1">
+
+    <children>
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="GUIDA QTMining" textFill="#1565C0">
+                <font><Font name="System Bold" size="28.0" /></font>
+            </Label>
+            <Label text="Analisi intelligente dei tuoi dati" textFill="#757575">
+                <font><Font name="System Italic" size="14.0" /></font>
+            </Label>
+            <Separator maxWidth="300.0" />
+        </VBox>
+
+        <ScrollPane fx:id="scrollPane" VBox.vgrow="ALWAYS" fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+
+            <content>
+                <VBox alignment="TOP_CENTER" style="-fx-padding: 20;">
+
+                    <TextFlow lineSpacing="10.0" textAlignment="JUSTIFY" maxWidth="800.0">
+                        <children>
+
+                            <Text fill="#1565C0" text="1. Cos'è il Data Mining e il Clustering&#10;">
+                                <font><Font name="System Bold" size="18.0" /></font>
+                            </Text>
+                            <Text text="Il Data Mining è il processo di estrazione di conoscenza nascosta e pattern significativi da grandi basi di dati. All'interno di questa disciplina, il " />
+                            <Text text="Clustering" style="-fx-font-weight: bold;" />
+                            <Text text=" gioca un ruolo fondamentale come tecnica di apprendimento non supervisionato (unsupervised learning). Il suo obiettivo è suddividere un insieme di dati in gruppi in modo che gli elementi all'interno dello stesso cluster siano il più simili possibile tra loro, e il più diversi possibile da quelli degli altri cluster.&#10;&#10;" />
+
+                            <Text fill="#1565C0" text="2. Come funziona l'algoritmo Quality Threshold (QT)&#10;">
+                                <font><Font name="System Bold" size="18.0" /></font>
+                            </Text>
+                            <Text text="A differenza del noto algoritmo K-Means, il QT Clustering non richiede all'utente di specificare a priori il numero di cluster da trovare. Questa è una caratteristica molto potente quando non si conosce in anticipo la conformazione dei dati. L'utente deve unicamente definire una soglia di qualità, rappresentata dal " />
+                            <Text text="Raggio" style="-fx-font-weight: bold;" />
+                            <Text text=". L'algoritmo procede in modo iterativo:&#10;" />
+                            <Text text="  • " style="-fx-font-weight: bold; -fx-fill: #1565C0;" /> <Text text="Per ogni elemento del dataset, costruisce un cluster candidato includendo tutti i punti che distano dal centroide meno del raggio specificato.&#10;" />
+                            <Text text="  • " style="-fx-font-weight: bold; -fx-fill: #1565C0;" /> <Text text="Tra tutti i cluster candidati generati, seleziona quello che contiene il maggior numero di elementi (il più popoloso).&#10;" />
+                            <Text text="  • " style="-fx-font-weight: bold; -fx-fill: #1565C0;" /> <Text text="Rimuove i punti del cluster selezionato dal dataset originale e ripete il processo finché tutti i punti non sono stati raggruppati.&#10;&#10;" />
+
+                            <Text fill="#1565C0" text="3. Architettura Client-Server&#10;">
+                                <font><Font name="System Bold" size="18.0" /></font>
+                            </Text>
+                            <Text text="Per garantire prestazioni ottimali, il sistema QTMining è progettato con un'architettura di rete distribuita. Il " />
+                            <Text text="Server" style="-fx-font-weight: bold;" />
+                            <Text text=" (back-end) si occupa dell'accesso sicuro al database relazionale, del calcolo intensivo delle distanze (sia per attributi continui che discreti) e della logica core. Il " />
+                            <Text text="Client" style="-fx-font-weight: bold;" />
+                            <Text text=" (questa interfaccia JavaFX) funge da front-end leggero, progettato per raccogliere i parametri dell'utente, comunicare con il server tramite protocolli di rete e presentare i risultati visivi in modo intuitivo e interattivo.&#10;&#10;" />
+
+                            <Text fill="#1565C0" text="4. Guida Rapida all'Uso&#10;">
+                                <font><Font name="System Bold" size="18.0" /></font>
+                            </Text>
+                            <Text text="• " style="-fx-font-weight: bold;" /> <Text text="Caricamento Dati: " style="-fx-font-weight: bold;"/><Text text="Accedi a 'Visualizza Dati', inserisci il nome della tabella SQL desiderata e visualizza il dataset.&#10;" />
+                            <Text text="• " style="-fx-font-weight: bold;" /> <Text text="Scelta del Raggio: " style="-fx-font-weight: bold;"/><Text text="Nella schermata di Clustering, inserisci un valore. Attenzione: un raggio troppo piccolo creerà molti cluster sparsi, un raggio grande tenderà a fondere i dati. Sperimenta per trovare la soglia ideale.&#10;" />
+                            <Text text="• " style="-fx-font-weight: bold;" /> <Text text="Salvataggio: " style="-fx-font-weight: bold;"/><Text text="Una volta soddisfatto del risultato, salva l'elaborazione per accedervi comodamente in futuro.&#10;" />
+
+                        </children>
+                    </TextFlow>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+
+        <Button fx:id="buttonClose" mnemonicParsing="false" onAction="#handleHoCapito" text="HO CAPITO">
+            <font><Font name="System Bold" size="14.0" /></font>
+            <VBox.margin><Insets bottom="20.0" /></VBox.margin>
+        </Button>
+    </children>
+</VBox>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="30.0" style="-fx-background-color: linear-gradient(to bottom right, #e3f2fd, #ffffff);" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.MenuController">
+   <children>
+      <Label alignment="CENTER" text="QT Miner" textFill="#1565c0">
+         <font>
+            <Font name="System Bold" size="64.0" />
+         </font>
+         <effect>
+            <DropShadow color="#00000033" offsetX="2.0" offsetY="2.0" />
+         </effect>
+      </Label>
+      <VBox alignment="CENTER" spacing="15.0">
+         <children>
+            <Button fx:id="buttonLoadData" mnemonicParsing="false" onAction="#handleCaricaDati" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;" text="Carica dati da DB">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="buttonLoadCluster" mnemonicParsing="false" onAction="#handleCaricaCluster" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #64B5F6; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;" text="Carica cluster da file">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="buttonInfo" mnemonicParsing="false" onAction="#handleComeFunziona" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #90CAF9; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;" text="come funziona">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+   </padding>
+</VBox>
